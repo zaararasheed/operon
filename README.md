@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Operon
 
-## Getting Started
+A production-style multi-tenant SaaS platform.
 
-First, run the development server:
+Operon is built with Next.js, TypeScript, Supabase, and Stripe, focusing on role-based access control (RBAC), organization isolation, operational workflows, subscriptions, and scalable system architecture.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Core Capabilities
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Authentication: User registration, login, and invitation acceptance.
+- Multi-tenancy: Organization-based workspaces with isolated organizational data.
+- RBAC: Organization membership, role management, and permission-based operations.
+- Project Management: Organization-scoped project creation and management.
+- Team Management: Member invitations, role changes, and membership administration.
+- Analytics: Organization-specific project, task, and team metrics.
+- Subscription Billing: Stripe Checkout integration.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Technology Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Category| Technology
+Framework| Next.js 16
+Language| TypeScript
+Frontend| React 19
+Styling| Tailwind CSS 4
+Authentication and Database| Supabase
+Payments| Stripe
+Package Manager| Bun
 
-## Learn More
+Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+src/
+├── app/
+│   ├── accept-invitation/
+│   ├── api/
+│   ├── dashboard/
+│   │   ├── analytics/
+│   │   ├── billing/
+│   │   ├── members/
+│   │   └── projects/
+│   ├── login/
+│   ├── onboarding/
+│   └── signup/
+├── components/
+├── context/
+├── hooks/
+├── lib/
+└── types/
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Prerequisites
 
-## Deploy on Vercel
+- Bun
+- Supabase project
+- Stripe account
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Clone the repository:
+
+git clone https://github.com/zaararasheed/operon.git
+cd operon
+
+Install dependencies:
+
+bun install
+
+Create a ".env.local" file and configure the environment variables required by the application.
+
+Start the development server:
+
+bun run dev
+
+Open "http://localhost:3000" (http://localhost:3000).
+
+Available Scripts
+
+Command| Description
+"bun run dev"| Start development server
+"bun run build"| Create optimized production build
+"bun run start"| Start production server
+"bun run lint"| Run ESLint
+
+Architecture
+
+Operon uses the Next.js App Router and separates application responsibilities into dedicated modules.
+
+- "src/app/" — Application routes and API endpoints.
+- "src/components/" — Reusable interface components.
+- "src/context/" — Shared application state.
+- "src/hooks/" — Custom React hooks.
+- "src/lib/" — Application utilities and service integrations.
+- "src/types/" — TypeScript definitions.
+
+Project Status
+
+The core application has been implemented, and its production build and local production server have been tested successfully.
